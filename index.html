@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Web Pemesanan Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-icon">☕</div>
+          <div>
+            <h1>Bean & Brew</h1>
+            <p>Pesan kopi & makanan</p>
+          </div>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-target="kasir">☕ Pesanan</button>
+          <button class="nav-item hidden" data-target="stok">📦 Menu & Stok</button>
+          <button class="nav-item hidden" data-target="laporan">📊 Laporan</button>
+        </nav>
+
+      </aside>
+
+      <section id="landing" class="landing-view">
+        <div class="landing-card">
+          <h2>Selamat datang di Bean & Brew</h2>
+          <p>Pilih masuk sebagai staff atau pelanggan untuk melanjutkan.</p>
+          <div class="landing-actions">
+            <button id="enterCustomerBtn" class="primary-btn">Masuk sebagai Pelanggan</button>
+            <button id="showStaffLoginBtn" class="secondary-btn">Masuk sebagai Staff</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="staffLoginOverlay" class="login-overlay hidden">
+        <div id="staffLoginCard" class="staff-login-card">
+          <h3>Login Staff</h3>
+          <label for="staffUsername">Username</label>
+          <input id="staffUsername" placeholder="Username staff" />
+          <label for="staffPassword">Password</label>
+          <input id="staffPassword" type="password" placeholder="Password staff" />
+          <button id="staffLoginBtn" class="primary-btn">Login Staff</button>
+          <p class="login-note">Gunakan akun staff untuk melihat stok dan laporan.</p>
+        </div>
+      </div>
+
+      <main class="main-content hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cafe & Bakery</p>
+            <h2>Dashboard Pemesanan</h2>
+          </div>
+          <div class="topbar-actions">
+            <span id="userRoleLabel" class="role-label"></span>
+            <div id="staffNotif" class="staff-notif hidden">
+              Pesanan baru: <span id="staffNotifCount">0</span>
+            </div>
+            <button id="logoutBtn" class="secondary-btn hidden">Logout</button>
+            <div class="topbar-badge">Fast • Cozy • Modern</div>
+          </div>
+        </header>
+
+        <div class="mobile-nav">
+          <button class="nav-item active" data-target="kasir">☕ Pesanan</button>
+          <button class="nav-item hidden" data-target="stok">📦 Stok</button>
+          <button class="nav-item hidden" data-target="laporan">📊 Laporan</button>
+        </div>
+
+        <section id="kasir" class="view active-view">
+          <div class="grid-two">
+            <div class="panel menu-list-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Pencarian cepat</p>
+                  <h3>Pilih menu favorit</h3>
+                </div>
+              </div>
+
+              <form id="codeForm" class="code-form">
+                <label for="itemCode">Masukkan kode menu</label>
+                <div class="input-row">
+                  <input id="itemCode" name="itemCode" placeholder="Contoh: CF001" />
+                  <button type="submit">Tambah</button>
+                </div>
+              </form>
+
+              <label for="searchInput">Cari menu</label>
+              <input id="searchInput" placeholder="Cari kopi, pastry, atau kode menu" />
+              <div class="category-row" id="categoryRow"></div>
+              <div class="item-grid" id="itemGrid"></div>
+            </div>
+
+            <div class="panel checkout-panel">
+              <div class="panel-head desktop-only">
+                <div>
+                  <p class="eyebrow">Ringkasan pesanan</p>
+                  <h3>Keranjang pelanggan</h3>
+                </div>
+              </div>
+              <div class="order-summary" id="orderSummary"></div>
+              
+              <div class="totals-card">
+                <div class="checkout-fields">
+                  <label for="customerName">Nama pelanggan</label>
+                  <input id="customerName" placeholder="Contoh: Budi" />
+                  
+                  <div id="paymentMethodRow">
+                    <label for="paymentMethod">Metode pembayaran</label>
+                    <select id="paymentMethod">
+                      <option value="Tunai">Tunai</option>
+                      <option value="QRIS">QRIS</option>
+                      <option value="Transfer">Transfer</option>
+                    </select>
+                  </div>
+
+                  <label for="orderNote">Catatan (Opsional)</label>
+                  <input id="orderNote" placeholder="Contoh: Kurang manis, es banyak" />
+                </div>
+
+                <div class="price-row">
+                  <span>Subtotal:</span>
+                  <span id="subtotalValue">Rp 0</span>
+                </div>
+                <div class="price-row total-row">
+                  <span>Total:</span>
+                  <span id="totalValue">Rp 0</span>
+                </div>
+
+                <div class="checkout-actions">
+                  <button id="saveOrderBtn" class="primary-btn">Simpan & Bayar</button>
+                  <button id="resetCartBtn" class="secondary-btn">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="stok" class="view">
+          <div class="grid-two">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Form Menu & Stok</h3>
+              </div>
+              <form id="stockForm" class="stock-form">
+                <input type="hidden" id="itemId" />
+                <label for="stockCode">Kode Menu</label>
+                <input id="stockCode" placeholder="Otomatis" readonly />
+                <label for="stockName">Nama Menu</label>
+                <input id="stockName" placeholder="Contoh: Avocado Coffee" required />
+                <label for="stockCategory">Kategori</label>
+                <select id="stockCategory" required>
+                  <option value="Kopi">Kopi</option>
+                  <option value="Non Coffee">Non Coffee</option>
+                  <option value="Pastry">Pastry</option>
+                  <option value="Snack">Snack</option>
+                  <option value="Main Course">Main Course</option>
+                </select>
+                <label for="stockPrice">Harga (Rp)</label>
+                <input id="stockPrice" type="number" placeholder="Contoh: 25000" required />
+                <label for="stockQty">Jumlah Stok</label>
+                <input id="stockQty" type="number" placeholder="Contoh: 50" required />
+                <div class="input-row">
+                  <button type="submit" class="primary-btn">Simpan Menu</button>
+                  <button type="button" id="resetStockBtn" class="secondary-btn">Batal</button>
+                </div>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Daftar Menu Tersedia</h3>
+              </div>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>Nama</th>
+                      <th>Harga</th>
+                      <th>Stok</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="stockTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="laporan" class="view">
+          <div class="report-summary" id="reportSummary"></div>
+          <div class="panel">
+            <div class="panel-head" id="laporanPanelHead">
+              <div class="report-tabs">
+                <button id="showUnpaidReportBtn" class="tab-btn active">Belum Bayar</button>
+                <button id="showPaidReportBtn" class="tab-btn">Sudah Bayar</button>
+              </div>
+              <div class="report-actions">
+                <button id="exportReportBtn" class="primary-btn">Ekspor Excel</button>
+                <button id="clearReportBtn" class="secondary-btn" style="background-color: #e74c3c; color: white;">Hapus Semua</button>
+              </div>
+            </div>
+            <div class="report-filter">
+              <input id="unpaidSearch" placeholder="Cari nama pelanggan..." />
+            </div>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Pelanggan</th>
+                    <th>Waktu</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="receiptModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Struk Pesanan</h3>
+          <button id="closeReceiptBtn" class="secondary-btn" type="button">Tutup</button>
+        </div>
+        <div id="receiptContent"></div>
+        <div class="modal-actions">
+          <button id="receiptDownloadBtn" class="primary-btn">Download Struk</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="orderDetailModal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>Rincian Pesanan</h3>
+          <button id="closeOrderDetailBtn" class="secondary-btn" type="button">Tutup</button>
+        </div>
+        <div id="orderDetailContent"></div>
+        <div class="modal-actions">
+          <button id="orderDetailPayBtn" class="primary-btn hidden">Lunas</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
